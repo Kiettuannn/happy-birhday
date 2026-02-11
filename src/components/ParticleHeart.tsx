@@ -11,7 +11,7 @@ interface ParticleHeartProps {
   onComplete?: () => void;
 }
 
-type ParticlePhase = "heart" | "happy" | "birthday" | "todieplinh";
+type ParticlePhase = "heart" | "happy" | "birthday" | "todieplinh" | "fulltext";
 
 interface ParticleData {
   position: THREE.Vector3;
@@ -111,20 +111,39 @@ function ParticleSystem({ phase }: { phase: ParticlePhase }) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = "white";
 
-    // Adjust font size for longer text to fit better
-    const fontSize = text.length > 8 ? 180 : 200; // Smaller font for longer text
+    // Check if text has multiple lines
+    const lines = text.split("\n");
+    const isMultiLine = lines.length > 1;
+
+    // Adjust font size for longer text or multi-line text
+    const fontSize = isMultiLine ? 160 : text.length > 8 ? 180 : 200;
     ctx.font = `bold ${fontSize}px Arial`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
     // Render text with better anti-aliasing
     ctx.imageSmoothingEnabled = true;
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
 
-    // Get stroke outline for contour reinforcement
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 4;
-    ctx.strokeText(text, canvas.width / 2, canvas.height / 2);
+    if (isMultiLine) {
+      // Render multiple lines with proper spacing
+      const lineHeight = fontSize * 1.2;
+      const totalHeight = lineHeight * lines.length;
+      const startY = (canvas.height - totalHeight) / 2 + fontSize / 2;
+
+      lines.forEach((line, index) => {
+        const y = startY + index * lineHeight;
+        ctx.fillText(line, canvas.width / 2, y);
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 4;
+        ctx.strokeText(line, canvas.width / 2, y);
+      });
+    } else {
+      // Single line rendering
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 4;
+      ctx.strokeText(text, canvas.width / 2, canvas.height / 2);
+    }
 
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const data = imageData.data;
@@ -320,6 +339,8 @@ function ParticleSystem({ phase }: { phase: ParticlePhase }) {
       newTargets = generateTextPositions("BIRTHDAY");
     } else if (phase === "todieplinh") {
       newTargets = generateTextPositions("TO DIEP LINH");
+    } else if (phase === "fulltext") {
+      newTargets = generateTextPositions("HAPPY BIRTHDAY\nTO\nDIEP LINH");
     }
 
     // Update particle targets with smooth transition
@@ -415,6 +436,10 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
     setParticlePhase("todieplinh");
   };
 
+  const handleSkipToFullText = () => {
+    setParticlePhase("fulltext");
+  };
+
   const handleComplete = () => {
     if (onComplete) {
       onComplete();
@@ -451,6 +476,13 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
         {particlePhase === "happy" && <span>💝 HAPPY 🎉</span>}
         {particlePhase === "birthday" && <span>🎂 BIRTHDAY 🌟</span>}
         {particlePhase === "todieplinh" && <span>💕 TO DIEP LINH 💖</span>}
+        {particlePhase === "fulltext" && (
+          <div className="text-center leading-tight">
+            <div>🎉 HAPPY BIRTHDAY 🎉</div>
+            <div>TO</div>
+            <div>💖 DIEP LINH 💖</div>
+          </div>
+        )}
       </motion.div>
 
       {/* Skip button for heart phase */}
@@ -462,7 +494,7 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
           onClick={handleSkipToHappy}
           className="absolute bottom-8 right-8 px-6 py-3 text-sm font-mono border border-[#ff69b4]/50 text-[#ff69b4]/70 bg-black/80 hover:bg-[#ff69b4]/20 hover:text-[#ff69b4] hover:border-[#ff69b4] transition-all duration-300 backdrop-blur-sm pointer-events-auto z-50"
         >
-          SKIP →
+          Típ →
         </motion.button>
       )}
 
@@ -475,7 +507,7 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
           onClick={handleSkipToBirthday}
           className="absolute bottom-8 right-8 px-6 py-3 text-sm font-mono border border-[#ff69b4]/50 text-[#ff69b4]/70 bg-black/80 hover:bg-[#ff69b4]/20 hover:text-[#ff69b4] hover:border-[#ff69b4] transition-all duration-300 backdrop-blur-sm pointer-events-auto z-50"
         >
-          SKIP →
+          Típ nữaa →
         </motion.button>
       )}
 
@@ -488,12 +520,25 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
           onClick={handleSkipToDiepLinh}
           className="absolute bottom-8 right-8 px-6 py-3 text-sm font-mono border border-[#ff69b4]/50 text-[#ff69b4]/70 bg-black/80 hover:bg-[#ff69b4]/20 hover:text-[#ff69b4] hover:border-[#ff69b4] transition-all duration-300 backdrop-blur-sm pointer-events-auto z-50"
         >
-          SKIP →
+          Típp nữa nữa →
         </motion.button>
       )}
 
-      {/* Complete button for todieplinh phase */}
+      {/* Skip button for todieplinh phase */}
       {particlePhase === "todieplinh" && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1 }}
+          onClick={handleSkipToFullText}
+          className="absolute bottom-8 right-8 px-6 py-3 text-sm font-mono border border-[#ff69b4]/50 text-[#ff69b4]/70 bg-black/80 hover:bg-[#ff69b4]/20 hover:text-[#ff69b4] hover:border-[#ff69b4] transition-all duration-300 backdrop-blur-sm pointer-events-auto z-50"
+        >
+          Típ lần cúi →
+        </motion.button>
+      )}
+
+      {/* Complete button for fulltext phase */}
+      {particlePhase === "fulltext" && (
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -501,7 +546,7 @@ export default function ParticleHeart({ onComplete }: ParticleHeartProps) {
           onClick={handleComplete}
           className="absolute bottom-8 right-8 px-6 py-3 text-sm font-mono border border-[#ff69b4]/50 text-[#ff69b4]/70 bg-black/80 hover:bg-[#ff69b4]/20 hover:text-[#ff69b4] hover:border-[#ff69b4] transition-all duration-300 backdrop-blur-sm pointer-events-auto z-50"
         >
-          TIẾP TỤC →
+          Bấm qua ii bất ngờ ó →
         </motion.button>
       )}
     </>

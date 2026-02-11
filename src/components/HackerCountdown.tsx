@@ -91,7 +91,9 @@ export default function HackerCountdown({
             animate={{ opacity: 1, scale: 1 }}
             className="text-center text-[#ffb3d9] font-mono"
           >
-            <div className="text-3xl md:text-4xl mb-12">Đến giờ rồii</div>
+            <div className="text-3xl md:text-4xl mb-12">
+              Đợi chút chíu nha bee, đừng bấm skip nha, tới giờ là tự qua hàa
+            </div>
 
             <div className="text-6xl md:text-8xl font-bold mb-12 tracking-wider">
               {timeLeft}
