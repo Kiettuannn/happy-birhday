@@ -1,0 +1,257 @@
+/* Cake Styles */
+.cake {
+  position: relative;
+  width: 250px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.plate {
+  width: 270px;
+  height: 110px;
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  background-color: #f6a5eb;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 #b676d9, 0 4px 0 #a3a3a3, 0 5px 40px rgba(246, 165, 235, 0.5);
+}
+
+.cake > * {
+  position: absolute;
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  width: 250px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #553c13;
+  box-shadow: 0 2px 0px #5d4417, 0 4px 0px #4b3310, 0 6px 0px #4a3210,
+    0 8px 0px #49320f, 0 10px 0px #48310f, 0 12px 0px #47300e,
+    0 14px 0px #462f0e, 0 16px 0px #452e0d, 0 18px 0px #442d0d,
+    0 20px 0px #432c0c, 0 22px 0px #422b0c, 0 24px 0px #412a0b,
+    0 26px 0px #40290b, 0 28px 0px #3f280a, 0 30px 0px #3e270a;
+}
+
+.layer-top {
+  top: 0px;
+}
+.layer-middle {
+  top: 33px;
+}
+.layer-bottom {
+  top: 66px;
+}
+
+.icing {
+  top: -1px;
+  left: -1px;
+  background-color: #f0e4d0;
+  width: 252px;
+  height: 103px;
+  border-radius: 50%;
+}
+
+.icing:before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  background-color: #f5edd8;
+  box-shadow: 0 0 4px #f9f2e0, 0 0 4px #f9f2e0, 0 0 4px #f9f2e0;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.drip {
+  display: block;
+  width: 50px;
+  height: 60px;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+  background-color: #f0e4d0;
+}
+
+.drip1 {
+  top: 53px;
+  left: 5px;
+  transform: skewY(15deg);
+  height: 48px;
+  width: 40px;
+}
+
+.drip2 {
+  top: 69px;
+  left: 181px;
+  transform: skewY(-15deg);
+}
+
+.drip3 {
+  top: 54px;
+  left: 90px;
+  width: 80px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+/* Candle Styles */
+.bd-candles {
+  position: relative;
+}
+
+.candle {
+  margin-left: -8px;
+  top: -20px;
+  left: 50%;
+  width: 16px;
+  height: 50px;
+  border-radius: 8px / 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #faa99d,
+    #fddf7e 1px,
+    #f6a5eb 2px,
+    #ce97fb 8px
+  );
+  z-index: 10;
+  animation: fadeInDown 0.6s ease-in-out forwards;
+}
+
+.candle:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fdc6bf;
+}
+
+@keyframes fadeInDown {
+  from {
+    transform: translateY(-100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes drop {
+  50% {
+    transform: rotate(55deg);
+  }
+  100% {
+    top: 40px;
+    transform: rotate(60deg);
+    border-radius: 0px 100px 100px 100px;
+  }
+}
+
+.drop {
+  position: absolute;
+  content: "";
+  background: #ce97fb;
+  height: 7px;
+  width: 7px;
+  border-radius: 0px 100px 80px 100px;
+  transform: rotate(60deg);
+  top: 10px;
+  left: -15%;
+  animation: drop infinite ease 6s;
+  z-index: 3;
+}
+
+.wick {
+  position: absolute;
+  background-color: rgb(80, 52, 0);
+  border-radius: 10px 10px 10px 10px;
+  width: 1px;
+  height: 10px;
+  top: -6px;
+  left: 50%;
+}
+
+.flame {
+  position: absolute;
+  background-color: orange;
+  width: 15px;
+  height: 35px;
+  border-radius: 10px 10px 10px 10px / 25px 25px 10px 10px;
+  top: -34px;
+  left: 50%;
+  margin-left: -7.5px;
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5),
+    0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+  transform-origin: 50% 90%;
+}
+
+.flicker {
+  animation: flicker 1s ease-in-out alternate infinite;
+}
+
+@keyframes flicker {
+  0% {
+    transform: skewX(5deg);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.2), 0 0 20px rgba(255, 165, 0, 0.2),
+      0 0 60px rgba(255, 165, 0, 0.2), 0 0 80px rgba(255, 165, 0, 0.2);
+  }
+  25% {
+    transform: skewX(-5deg);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5),
+      0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+  }
+  50% {
+    transform: skewX(10deg);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.3), 0 0 20px rgba(255, 165, 0, 0.3),
+      0 0 60px rgba(255, 165, 0, 0.3), 0 0 80px rgba(255, 165, 0, 0.3);
+  }
+  75% {
+    transform: skewX(-10deg);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.4), 0 0 20px rgba(255, 165, 0, 0.4),
+      0 0 60px rgba(255, 165, 0, 0.4), 0 0 80px rgba(255, 165, 0, 0.4);
+  }
+  100% {
+    transform: skewX(5deg);
+    box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5),
+      0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+  }
+}
+
+.fadeOut {
+  animation: fadeOut 1s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Birthday Date Text */
+.cake-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #8b4513;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8),
+               -1px -1px 2px rgba(255, 255, 255, 0.8),
+               1px -1px 2px rgba(255, 255, 255, 0.8),
+               -1px 1px 2px rgba(255, 255, 255, 0.8);
+  z-index: 5;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #fdc6bf 0%, #f5edd8 50%, #fdc6bf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 3px rgba(139, 69, 19, 0.3));
+}
