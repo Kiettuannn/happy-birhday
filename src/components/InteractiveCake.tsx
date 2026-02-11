@@ -110,7 +110,7 @@ export default function InteractiveCake({
           }
 
           // Threshold for blow detection - increase for less sensitivity
-          if (average > 80 && !isBlown) {
+          if (average > 60 && !isBlown) {
             console.log("🎉 BLOW DETECTED! Average:", average);
             handleBlow();
             return;
